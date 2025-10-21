@@ -1,0 +1,36 @@
+[project]
+name = "mantis"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Manav Mehta"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic (>=2.12.3,<3.0.0)",
+    "fastapi (>=0.104.1,<0.105.0)",
+    "uvicorn (>=0.24.0,<0.25.0)"
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.3.4,<9.0.0"
+ruff = ">=0.0.23,<0.0.24"
+black = "^24.10.0"
+mypy = ">=1.7.1,<2.0.0"
+pre-commit = "^4.3.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+lint.select = ["E", "F", "I", "N", "UP"]
+lint.ignore = ["E501"]
+
+[tool.black]
+line-length = 100
+
+[tool.mypy]
+ignore_missing_imports = true
